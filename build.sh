@@ -7,7 +7,7 @@ git clone https://github.com/atrosinenko/lkl-linux.git --branch kbdysch --depth 
 # Apply some fuzzing-related patches
 pushd lkl-linux
 patch -p1 < ../lkl-kbdysch.patch
-make -C tools/lkl -j8
+make -C tools/lkl HOSTLDFLAGS="-lpth" -j8
 popd
 
 # Build the harnesses
